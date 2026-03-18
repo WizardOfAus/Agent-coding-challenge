@@ -1,0 +1,19 @@
+# Grading suite — DO NOT commit to candidate-facing repo
+grading/
+
+# Environment
+.env
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Agent output
+*.log
+
+# OS
+.DS_Store

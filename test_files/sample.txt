@@ -1,0 +1,8 @@
+The ingestion service is responsible for pulling raw event data from upstream
+producers and normalizing it before passing it to the enrichment layer. When a
+batch job completes, the scheduler will recieve a callback from the orchestrator
+confirming how many records were processed. If the enrichment layer detects a
+schema mismatch, it will reject the batch and the pipeline will recieve an error
+code that triggers a retry with exponential backoff. The monitoring dashboard
+should recieve updated metrics within 30 seconds of each completed batch so the
+on-call team can catch anomalies before they cascade downstream.
